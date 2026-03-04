@@ -4,6 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Podravka Admin</title>
+  <script>
+    window.API_BASE_URL = "https://ppodravka-game.onrender.com";
+  </script>
   <style>
     * { box-sizing: border-box; }
     body {
@@ -124,6 +127,8 @@
 
   <script>
     (function () {
+      const API_BASE_URL = (window.API_BASE_URL || "").replace(/\/+$/, "");
+      const apiUrl = (path) => `${API_BASE_URL}${path}`;
       const passInput = document.getElementById("adminPassword");
       const loadBtn = document.getElementById("loadBtn");
       const statusEl = document.getElementById("status");
@@ -177,7 +182,7 @@
           setStatus("Molimo unesite admin sifru.");
           throw new Error("missing_password");
         }
-        const response = await fetch(url, {
+        const response = await fetch(apiUrl(url), {
           ...options,
           headers: {
             "Content-Type": "application/json",

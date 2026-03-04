@@ -16,6 +16,10 @@ const SUPABASE_SERVICE_ROLE_KEY = process.env.SUPABASE_SERVICE_ROLE_KEY || "";
 const RESEND_API_KEY = process.env.RESEND_API_KEY || "";
 const RESEND_FROM_EMAIL = process.env.RESEND_FROM_EMAIL || "";
 const APP_BRAND_NAME = process.env.APP_BRAND_NAME || "Podravka Game";
+const CORS_ORIGINS = (process.env.CORS_ORIGINS || "https://juhuuu.collab71.com,http://localhost:3000")
+  .split(",")
+  .map((value) => value.trim())
+  .filter(Boolean);
 
 const supabaseAdmin =
   SUPABASE_URL && SUPABASE_SERVICE_ROLE_KEY
@@ -30,6 +34,24 @@ const normalizePhone = (value) => (value || "").replace(/\s+/g, "");
 const isEmailValid = (value) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
 
 app.use(express.json());
+
+app.use((req, res, next) => {
+  const origin = req.headers.origin || "";
+  if (CORS_ORIGINS.includes(origin)) {
+    res.setHeader("Access-Control-Allow-Origin", origin);
+  }
+  res.setHeader("Vary", "Origin");
+  res.setHeader(
+    "Access-Control-Allow-Headers",
+    "Content-Type, x-admin-password, Authorization"
+  );
+  res.setHeader("Access-Control-Allow-Methods", "GET,POST,OPTIONS");
+  if (req.method === "OPTIONS") {
+    return res.sendStatus(204);
+  }
+  return next();
+});
+
 app.use(express.static(__dirname));
 
 const requireSupabaseAdmin = (res) => {

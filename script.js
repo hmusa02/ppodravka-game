@@ -1,4 +1,6 @@
 (function () {
+  const API_BASE_URL = (window.API_BASE_URL || "").replace(/\/+$/, "");
+  const apiUrl = (path) => `${API_BASE_URL}${path}`;
   const pageLoader = document.querySelector("[data-page-loader]");
   const hidePageLoader = () => {
     if (!pageLoader || pageLoader.hasAttribute("hidden")) return;
@@ -114,7 +116,7 @@
   };
 
   const submitViaBackend = async (payload) => {
-    const response = await fetch("/api/submissions", {
+    const response = await fetch(apiUrl("/api/submissions"), {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(payload),
