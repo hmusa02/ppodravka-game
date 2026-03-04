@@ -430,7 +430,7 @@ body.is-loading {
 
 .popup13__step-note {
   position: absolute;
-  top: 18%;
+  top: 14%;
   left: 24%;
   width: 54%;
   display: grid;
@@ -469,6 +469,21 @@ body.is-loading {
   font-size: clamp(19px, 1.2vw, 24px);
   font-weight: 900;
   text-transform: uppercase;
+}
+
+.popup13__step-note .popup13__ai-title {
+  margin-top: 6px;
+}
+
+.popup13__step-note .popup13__ai-text {
+  min-height: clamp(120px, 12vw, 200px);
+  font-size: clamp(15px, 1vw, 18px);
+  text-align: left;
+}
+
+.popup13__step-note .popup13__action--ai-share {
+  width: 72%;
+  justify-self: center;
 }
 
 .popup13__ai {
@@ -997,10 +1012,20 @@ body.is-loading {
     font-size: clamp(16px, 4vw, 20px);
   }
 
-  .popup13__dialog--step3 .popup13__close {
+  .popup13__dialog--step3 .popup13__close,
+  .popup13__dialog--step3note .popup13__close {
     top: 12.2%;
     right: 4%;
     width: min(14%, 64px);
+  }
+
+  .popup13__step-note .popup13__ai-text {
+    min-height: clamp(104px, 24vh, 170px);
+    font-size: clamp(14px, 3.6vw, 17px);
+  }
+
+  .popup13__step-note .popup13__action--ai-share {
+    width: 84%;
   }
 
   .popup13__ai {

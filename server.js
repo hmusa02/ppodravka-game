@@ -30,8 +30,9 @@ const supabaseAdmin =
 const resend = RESEND_API_KEY ? new Resend(RESEND_API_KEY) : null;
 
 const normalizeEmail = (value) => (value || "").trim().toLowerCase();
-const normalizePhone = (value) => (value || "").replace(/\s+/g, "");
+const normalizePhone = (value) => (value || "").replace(/[^0-9]+/g, "");
 const isEmailValid = (value) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+const DAY_IN_MS = 24 * 60 * 60 * 1000;
 
 app.use(express.json());
 
@@ -61,6 +62,20 @@ const requireSupabaseAdmin = (res) => {
       "Supabase admin nije konfigurisan. Postavite SUPABASE_URL i SUPABASE_SERVICE_ROLE_KEY.",
   });
   return false;
+};
+
+const getSubmissionCountForIdentity = async ({ email, phone, since }) => {
+  const query = supabaseAdmin
+    .from("submissions")
+    .select("id", { count: "exact", head: true })
+    .or(`email.eq.${email},phone.eq.${phone}`);
+  if (since) query.gte("created_at", since);
+
+  const { count, error } = await query;
+  if (error) {
+    throw new Error(error.message || "Greska pri provjeri ogranicenja prijava.");
+  }
+  return Number(count || 0);
 };
 
 const sendUserEmail = async ({ to, subject, html }) => {
@@ -144,6 +159,32 @@ app.post("/api/submissions", async (req, res) => {
   }
   if (!cleanViewerToken || cleanViewerToken.length < 12) {
     return res.status(400).json({ message: "Neispravan identifikator korisnika." });
+  }
+
+  try {
+    const sinceIso = new Date(Date.now() - DAY_IN_MS).toISOString();
+    const dailyCount = await getSubmissionCountForIdentity({
+      email: cleanEmail,
+      phone: cleanPhone,
+      since: sinceIso,
+    });
+    if (dailyCount >= 1) {
+      return res.status(429).json({ message: "Vec ste poslali prijavu danas. Pokusajte ponovo sutra." });
+    }
+
+    const totalCount = await getSubmissionCountForIdentity({
+      email: cleanEmail,
+      phone: cleanPhone,
+    });
+    if (totalCount >= 3) {
+      return res
+        .status(429)
+        .json({ message: "Dosegli ste maksimalan broj prijava za ovu nagradnu igru." });
+    }
+  } catch (limitsError) {
+    return res.status(500).json({
+      message: `Doslo je do greske pri provjeri ogranicenja prijava. (${limitsError.message})`,
+    });
   }
 
   const { data, error } = await supabaseAdmin

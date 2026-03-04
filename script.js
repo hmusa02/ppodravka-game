@@ -1,5 +1,6 @@
 (function () {
   const API_BASE_URL = (window.API_BASE_URL || "").replace(/\/+$/, "");
+  const ALLOW_DIRECT_SUPABASE_FALLBACK = window.ALLOW_DIRECT_SUPABASE_FALLBACK === true;
   const apiUrl = (path) => `${API_BASE_URL}${path}`;
   const pageLoader = document.querySelector("[data-page-loader]");
   const hidePageLoader = () => {
@@ -140,7 +141,7 @@
         message.includes("Cannot POST") ||
         message.includes("404") ||
         message.includes("410");
-      if (looksLikeNoBackend || window.location.hostname.includes("collab71.com")) {
+      if (looksLikeNoBackend && ALLOW_DIRECT_SUPABASE_FALLBACK) {
         return await submitDirectToSupabase(payload);
       }
       throw backendError;
@@ -235,7 +236,6 @@
   const steps = Array.from(popup.querySelectorAll("[data-popup13-step]"));
   const nextBtn = popup.querySelector("[data-popup13-next]");
   const sendBtn = popup.querySelector("[data-popup13-send]");
-  const aiNextBtn = popup.querySelector("[data-popup13-ai-next]");
   const shareAiBtn = popup.querySelector("[data-popup13-share-ai]");
   const closeBtns = popup.querySelectorAll("[data-popup13-close]");
   const step1Textarea = popup.querySelector(".popup13__textarea");
@@ -411,11 +411,6 @@
             : "Nije moguce povezati se sa serverom. Pokusajte ponovo.";
         window.alert(message);
       }
-    });
-
-  aiNextBtn &&
-    aiNextBtn.addEventListener("click", () => {
-      showStep(4);
     });
 
   if (step1Textarea) {
