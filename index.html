@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="hr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Podravka Game</title>
+  <link rel="stylesheet" href="./styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body class="is-loading">
+  <div class="page-loader" data-page-loader>
+    <img class="page-loader__heart" src="./images/9-juhu-za-krem-bistru-heart.png" alt="" aria-hidden="true" />
+  </div>
+  <main class="page-root" aria-label="Podravka landing">
+    <section class="hero" aria-label="Podravka hero">
+      <img
+        class="hero__people"
+        src="./images/1-hero-people.jpg"
+        alt="Podravka hero"
+      />
+      <img
+        class="hero__logo"
+        src="./images/0-podravka-logo.svg"
+        alt="Podravka logo"
+      />
+      <img
+        class="hero__title"
+        src="./images/1-hero-koji-je-tvoj-juhuuu-trenutak.png"
+        alt="Koji je tvoj juhuuu trenutak"
+      />
+      <img
+        class="hero__heart"
+        src="./images/1-hero-srce.png"
+        alt=""
+        aria-hidden="true"
+      />
+    </section>
+    <section class="awards-section" aria-label="Nagrade sekcija">
+      <img
+        class="awards-section__kako"
+        src="./images/2-kako-do-vrijednih-nagrada.png"
+        alt="Kako do vrijednih nagrada"
+      />
+      <img
+        class="awards-section__nagrade"
+        src="./images/3-nagrade.png"
+        alt="Nagrade"
+      />
+      <img
+        class="awards-section__saznaj"
+        src="./images/4-saznaj-vise.png"
+        alt="Saznaj vise pravila nagradne igre"
+      />
+    </section>
+    <section class="share-section" aria-label="Podijeli svoj Juhuuu trenutak">
+      <img
+        class="share-section__left"
+        src="./images/5-podijeli-svoj-trenutak.svg"
+        alt="Podijeli svoj Juhuuu trenutak i osvoji nagrade"
+      />
+      <div class="share-section__content">
+        <img
+          class="share-section__title"
+          src="./images/6-imas-svoj-juhuuu-trenutak.svg"
+          alt="Imas svoj Juhuuu trenutak uz Podravka juhu"
+        />
+        <p>
+          To moze biti mali predah tokom dana, porodicno okupljanje ili onaj
+          poseban osjecaj topline koji donosi omiljena juha.
+        </p>
+        <p>
+          Opisi svoj juhuuu trenutak uz Podravka juhu, ispuni prijavnu formu i
+          posalji prijavu.
+        </p>
+        <p>
+          Nakon toga, automatski sudjelujes u nagradnoj igri i dobijas priliku
+          za osvajanje vrijednih nagrada.
+        </p>
+      </div>
+    </section>
+    <section class="cta-section" data-popup13-open aria-label="Prijavi se i podijeli svoj juhuuu trenutak">
+      <button class="cta-section__trigger" data-popup13-open type="button" aria-label="Otvori prijavu">
+        <img
+          class="cta-section__image"
+          data-popup13-open
+          src="./images/7-prijavi-se.svg"
+          alt="Prijavi se i podijeli svoj juhuuu trenutak"
+        />
+      </button>
+    </section>
+    <section class="stories-section" aria-label="Price korisnika">
+      <img
+        class="stories-section__heart stories-section__heart--left"
+        src="./images/8-left-MOBILE.svg"
+        alt=""
+        aria-hidden="true"
+      />
+      <img
+        class="stories-section__heart stories-section__heart--right"
+        src="./images/8-right-MOBILE.svg"
+        alt=""
+        aria-hidden="true"
+      />
+    </section>
+    <section class="popup13" data-popup13 hidden aria-hidden="true">
+      <div class="popup13__backdrop" data-popup13-close></div>
+
+      <article class="popup13__dialog popup13__dialog--step1" data-popup13-step="1">
+        <picture>
+          <source media="(max-width: 700px)" srcset="./images/13-popup-BG-MOBILE.png" />
+          <img class="popup13__sheet" src="./images/13-popup-BG-desktop.png" alt="" aria-hidden="true" />
+        </picture>
+        <button class="popup13__close" type="button" data-popup13-close aria-label="Zatvori popup">
+          <img src="./images/13-button-close.svg" alt="" aria-hidden="true" />
+        </button>
+        <img class="popup13__title" src="./images/13-popup-title.svg" alt="Podijeli svoj juhuuu trenutak" />
+        <textarea class="popup13__textarea" placeholder="Type a message..." required></textarea>
+        <button class="popup13__action popup13__action--next" type="button" data-popup13-next>
+          <img src="./images/13-button-nastavi.svg" alt="Nastavi" />
+        </button>
+      </article>
+
+      <article class="popup13__dialog popup13__dialog--step2" data-popup13-step="2" hidden>
+        <picture>
+          <source media="(max-width: 700px)" srcset="./images/13-popup-BG-MOBILE.png" />
+          <img class="popup13__sheet" src="./images/13-popup-BG-desktop.png" alt="" aria-hidden="true" />
+        </picture>
+        <button class="popup13__close" type="button" data-popup13-close aria-label="Zatvori popup">
+          <img src="./images/13-button-close.svg" alt="" aria-hidden="true" />
+        </button>
+        <form class="popup13__form" action="#" method="post" novalidate>
+          <label>IME I PREZIME<input type="text" name="fullName" required /></label>
+          <label>ADRESA<input type="text" name="address" required /></label>
+          <div class="popup13__row">
+            <label>GRAD<input type="text" name="city" required /></label>
+            <label>POSTANSKI BROJ<input type="text" name="postalCode" required /></label>
+          </div>
+          <label>BROJ TELEFONA<input type="tel" name="phone" required /></label>
+          <label>E-MAIL<input type="email" name="email" required /></label>
+          <label class="popup13__check">
+            <input type="checkbox" name="rulesAccepted" required />
+            <span>PRIHVACAM <u>PRAVILA O NAGRADNOJ IGRI.</u></span>
+          </label>
+          <button class="popup13__action popup13__action--send" type="button" data-popup13-send>
+            <img src="./images/13-button-posalji.svg" alt="Posalji prijavu" />
+          </button>
+        </form>
+      </article>
+
+      <article class="popup13__dialog popup13__dialog--step3note" data-popup13-step="3" hidden>
+        <picture>
+          <source media="(max-width: 700px)" srcset="./images/13-popup-BG-MOBILE.png" />
+          <img class="popup13__sheet" src="./images/13-popup-BG-desktop.png" alt="" aria-hidden="true" />
+        </picture>
+        <button class="popup13__close" type="button" data-popup13-close aria-label="Zatvori popup">
+          <img src="./images/13-button-close.svg" alt="" aria-hidden="true" />
+        </button>
+        <div class="popup13__step-note">
+          <h3>Hvala na prijavi!</h3>
+          <p>Vas unos sada ide na odobrenje administrativnog tima.</p>
+          <p>Kada prijava bude odobrena, dobit cete e-mail obavijest.</p>
+          <button class="popup13__action popup13__action--ai-next" type="button" data-popup13-ai-next>
+            Nastavi
+          </button>
+        </div>
+      </article>
+
+      <article class="popup13__dialog popup13__dialog--step3" data-popup13-step="4" hidden>
+        <picture>
+          <source media="(max-width: 700px)" srcset="./images/13-popup-BG-MOBILE.png" />
+          <img class="popup13__sheet" src="./images/13-popup-BG-desktop.png" alt="" aria-hidden="true" />
+        </picture>
+        <button class="popup13__close" type="button" data-popup13-close aria-label="Zatvori popup">
+          <img src="./images/13-button-close.svg" alt="" aria-hidden="true" />
+        </button>
+        <div class="popup13__ai">
+          <h3 class="popup13__ai-title">AI ODGOVOR</h3>
+          <p class="popup13__ai-text" data-popup13-ai-text></p>
+          <button class="popup13__action popup13__action--ai-share" type="button" data-popup13-share-ai>
+            Podijeli AI rezultat
+          </button>
+        </div>
+      </article>
+    </section>
+    <section class="krem-section" aria-label="Juhuuu za krem i bistru juhu">
+      <div class="krem-section__desktop-wrap">
+        <img
+          class="krem-section__desktop-text"
+          src="./images/9-juhu-za-krem-bistru.svg"
+          alt="Juhuuu za krem i bistru"
+        />
+        <img
+          class="krem-section__desktop-heart"
+          src="./images/9-juhu-za-krem-bistru-heart.png"
+          alt=""
+          aria-hidden="true"
+        />
+      </div>
+      <img
+        class="krem-section__mobile"
+        src="./images/9-juhu-za-krem-bistru-MOBILE.svg"
+        alt="Juhuuu za krem i bistru"
+      />
+      <img
+        class="krem-section__mobile-heart"
+        src="./images/9-juhu-za-krem-bistru-heart.png"
+        alt=""
+        aria-hidden="true"
+      />
+    </section>
+    <section class="juhe-section" aria-label="Podravka juhe">
+      <img
+        class="juhe-section__left"
+        src="./images/10-juhe-lijevo.png"
+        alt="Podravka juhe lijevo"
+      />
+      <img
+        class="juhe-section__right"
+        src="./images/10-juhe-desno.png"
+        alt="Podravka juhe desno"
+      />
+    </section>
+    <section class="reci-section" aria-label="Reci juhuuu">
+      <img
+        class="reci-section__desktop"
+        src="./images/11-reci-juhuuu.svg?v=3"
+        alt="Reci juhuuu desktop"
+      />
+      <img
+        class="reci-section__mobile"
+        src="./images/11-reci-juhuuu-MOBILE.svg"
+        alt="Reci juhuuu mobile"
+      />
+    </section>
+    <section class="video-section" aria-label="Video sekcija">
+      <div class="video-section__frame">
+        <video
+          class="video-section__player"
+          controls
+          playsinline
+          preload="metadata"
+        >
+          <source src="./juhuuu-video.mp4" type="video/mp4" />
+          Tvoj browser ne podrzava video tag.
+        </video>
+      </div>
+    </section>
+    <footer class="site-footer" aria-label="Podravka footer">
+      <div class="site-footer__box">
+        <div class="site-footer__main">
+          <div class="site-footer__brand">
+            <img
+              class="site-footer__logo"
+              src="./images/podravga logo.jpg"
+              alt="Podravka grupa"
+            />
+            <p class="site-footer__legal">
+              &copy; 2024-2026 Podravka d.d. Sva prava pridrzana.<br />
+              <em>Podravka</em> je registrirani zig Podravke d.d.
+            </p>
+          </div>
+
+          <div class="site-footer__divider" aria-hidden="true"></div>
+
+          <div class="site-footer__links-wrap">
+            <ul class="site-footer__links">
+              <li><a href="./pages/o-podravki.html">O Podravki</a></li>
+              <li><a href="./pages/pravila-i-uvjeti-koristenja.html">Pravila i uvjeti koristenja</a></li>
+              <li><a href="./pages/pravila-privatnosti.html">Pravila privatnosti</a></li>
+              <li><a href="./pages/pravila-o-koristenju-kolacica.html">Pravila o koristenju kolacica</a></li>
+            </ul>
+            <ul class="site-footer__links">
+              <li><a href="./pages/postavke-kolacica.html">Postavke kolacica</a></li>
+              <li><a href="./pages/kontaktirajte-nas.html">Kontaktirajte nas</a></li>
+              <li><a href="./pages/impressum.html">Impressum</a></li>
+            </ul>
+
+            <div class="site-footer__social" aria-label="Drustvene mreze">
+              <a href="#" aria-label="Instagram">
+                <svg class="site-footer__icon site-footer__icon--ig" viewBox="0 0 24 24" aria-hidden="true">
+                  <rect class="ig-outline" x="3" y="3" width="18" height="18" rx="5" ry="5"></rect>
+                  <circle class="ig-outline" cx="12" cy="12" r="4"></circle>
+                  <circle class="ig-dot" cx="17.5" cy="6.5" r="1.2"></circle>
+                </svg>
+              </a>
+              <a href="#" aria-label="Facebook">
+                <svg class="site-footer__icon site-footer__icon--fb" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M14 8h3V4h-3c-3 0-5 2-5 5v3H6v4h3v4h4v-4h3l1-4h-4V9c0-.7.3-1 1-1z"></path>
+                </svg>
+              </a>
+              <a href="#" aria-label="YouTube">
+                <svg class="site-footer__icon site-footer__icon--yt" viewBox="0 0 24 24" aria-hidden="true">
+                  <path class="yt-bg" d="M23 12s0-3-0.4-4.4c-0.2-0.8-0.8-1.5-1.6-1.7C19.6 5.5 12 5.5 12 5.5s-7.6 0-9 0.4C2.2 6.1 1.6 6.8 1.4 7.6 1 9 1 12 1 12s0 3 0.4 4.4c0.2 0.8 0.8 1.5 1.6 1.7 1.4 0.4 9 0.4 9 0.4s7.6 0 9-0.4c0.8-0.2 1.4-0.9 1.6-1.7C23 15 23 12 23 12z"></path>
+                  <path class="yt-play" d="M10 15.5v-7l6 3.5-6 3.5z"></path>
+                </svg>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <img
+          class="site-footer__juhuuu"
+          src="./images/image-footer-juhuuu%20(1).png"
+          alt=""
+          aria-hidden="true"
+        />
+      </div>
+    </footer>
+  </main>
+  <script>
+    window.SUPABASE_URL = "https://fyqrfuqypehxxruchmvm.supabase.co";
+    window.SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImZ5cXJmdXF5cGVoeHhydWNobXZtIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzI2MTI4MTAsImV4cCI6MjA4ODE4ODgxMH0.dfpK3Ybh6VafMhgz4pOaj-994HhhMNlvDWb3gcRcgq8";
+  </script>
+  <script src="./script.js"></script>
+</body>
+</html>

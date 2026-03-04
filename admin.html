@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="hr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Podravka Admin</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: #c10024;
+      color: #fff6f6;
+    }
+    .wrap {
+      width: min(1100px, 100%);
+      margin: 0 auto;
+      padding: 20px;
+    }
+    h1 { margin: 0 0 16px; font-size: 28px; color: #fff; }
+    .bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    input[type="password"] {
+      min-width: 240px;
+      height: 40px;
+      border-radius: 8px;
+      border: 1px solid rgba(255,255,255,0.4);
+      padding: 0 12px;
+      background: rgba(0,0,0,0.2);
+      color: #fff;
+    }
+    button {
+      height: 40px;
+      border: 0;
+      border-radius: 8px;
+      padding: 0 14px;
+      cursor: pointer;
+      font-weight: 700;
+    }
+    .btn-primary { background: #ffffff; color: #b1061f; }
+    .btn-approve { background: #2d8a3f; color: #fff; }
+    .btn-reject { background: #a53a3a; color: #fff; }
+    .status {
+      margin: 0 0 14px;
+      color: #fff3f3;
+      min-height: 20px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #f4f4f4;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    th, td {
+      border-bottom: 1px solid #ddd;
+      padding: 10px;
+      text-align: left;
+      vertical-align: top;
+      font-size: 14px;
+      color: #1b1b1b;
+    }
+    th { background: #fff; color: #b1061f; }
+    .actions { display: flex; gap: 8px; }
+    .pill {
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+    .pill-pending { background: #7a5b00; color: #ffe18a; }
+    .pill-approved { background: #1d5e2a; color: #b9f3c6; }
+    .pill-rejected { background: #622424; color: #ffbcbc; }
+    .state-note {
+      display: inline-block;
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      line-height: 1;
+    }
+    .state-note--approved {
+      background: #d7f5de;
+      color: #1f5e2b;
+      border: 1px solid #89c19a;
+    }
+    .state-note--rejected {
+      background: #ffdede;
+      color: #732b2b;
+      border: 1px solid #d89a9a;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>Admin Panel - Juhuuu trenuci</h1>
+    <div class="bar">
+      <input id="adminPassword" type="password" placeholder="Unesi admin sifru" />
+      <button id="loadBtn" class="btn-primary" type="button">Ucitaj prijave</button>
+    </div>
+    <p id="status" class="status"></p>
+
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Korisnik</th>
+          <th>Kontakt</th>
+          <th>Juhuuu trenutak</th>
+          <th>Status</th>
+          <th>Akcije</th>
+        </tr>
+      </thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </div>
+
+  <script>
+    (function () {
+      const passInput = document.getElementById("adminPassword");
+      const loadBtn = document.getElementById("loadBtn");
+      const statusEl = document.getElementById("status");
+      const rowsEl = document.getElementById("rows");
+
+      const getPass = () => (passInput.value || "").trim();
+      const setStatus = (text) => { statusEl.textContent = text; };
+
+      const renderRows = (items) => {
+        rowsEl.innerHTML = "";
+        if (!items.length) {
+          rowsEl.innerHTML = '<tr><td colspan="6">Nema prijava.</td></tr>';
+          return;
+        }
+        items.forEach((item) => {
+          const tr = document.createElement("tr");
+          const statusClass =
+            item.status === "approved"
+              ? "pill-approved"
+              : item.status === "rejected"
+                ? "pill-rejected"
+                : "pill-pending";
+
+          const actionsHtml =
+            item.status === "approved"
+              ? '<span class="state-note state-note--approved">Approved</span>'
+              : item.status === "rejected"
+                ? '<span class="state-note state-note--rejected">Rejected</span>'
+                : `
+                  <div class="actions">
+                    <button class="btn-approve" data-action="approve" data-id="${item.id}" type="button">Approve</button>
+                    <button class="btn-reject" data-action="reject" data-id="${item.id}" type="button">Reject</button>
+                  </div>
+                `;
+
+          tr.innerHTML = `
+            <td>${item.id}</td>
+            <td><strong>${item.full_name || ""}</strong><br>${item.city || ""}</td>
+            <td>${item.email || ""}<br>${item.phone || ""}</td>
+            <td>${item.message || ""}</td>
+            <td><span class="pill ${statusClass}">${item.status}</span></td>
+            <td>${actionsHtml}</td>
+          `;
+          rowsEl.appendChild(tr);
+        });
+      };
+
+      const request = async (url, options = {}) => {
+        const pass = getPass();
+        if (!pass) {
+          setStatus("Molimo unesite admin sifru.");
+          throw new Error("missing_password");
+        }
+        const response = await fetch(url, {
+          ...options,
+          headers: {
+            "Content-Type": "application/json",
+            "x-admin-password": pass,
+            ...(options.headers || {})
+          }
+        });
+        const json = await response.json().catch(() => ({}));
+        if (!response.ok) throw new Error(json.message || "Greska.");
+        return json;
+      };
+
+      const load = async () => {
+        setStatus("Ucitam prijave...");
+        try {
+          const data = await request("/api/admin/submissions");
+          renderRows(data.data || []);
+          setStatus("Prijave ucitane.");
+        } catch (err) {
+          setStatus(err.message === "missing_password" ? "Molimo unesite admin sifru." : err.message);
+        }
+      };
+
+      loadBtn.addEventListener("click", load);
+
+      rowsEl.addEventListener("click", async (event) => {
+        const btn = event.target.closest("button[data-action]");
+        if (!btn) return;
+        const id = btn.getAttribute("data-id");
+        const action = btn.getAttribute("data-action");
+        setStatus("Obradjujem prijavu...");
+        try {
+          await request(`/api/admin/submissions/${id}/${action}`, { method: "POST" });
+          await load();
+        } catch (err) {
+          setStatus(err.message === "missing_password" ? "Molimo unesite admin sifru." : err.message);
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
+
