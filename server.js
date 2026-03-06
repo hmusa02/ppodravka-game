@@ -64,18 +64,18 @@ const requireSupabaseAdmin = (res) => {
   return false;
 };
 
-const getSubmissionCountForIdentity = async ({ email, phone, since }) => {
+const getRecentIdentitySubmissions = async ({ email, phone }) => {
   const query = supabaseAdmin
     .from("submissions")
-    .select("id", { count: "exact", head: true })
-    .or(`email.eq.${email},phone.eq.${phone}`);
-  if (since) query.gte("created_at", since);
-
-  const { count, error } = await query;
+    .select("created_at")
+    .or(`email.eq.${email},phone.eq.${phone}`)
+    .order("created_at", { ascending: false })
+    .limit(3);
+  const { data, error } = await query;
   if (error) {
     throw new Error(error.message || "Greska pri provjeri ogranicenja prijava.");
   }
-  return Number(count || 0);
+  return Array.isArray(data) ? data : [];
 };
 
 const sendUserEmail = async ({ to, subject, html }) => {
@@ -162,21 +162,20 @@ app.post("/api/submissions", async (req, res) => {
   }
 
   try {
-    const sinceIso = new Date(Date.now() - DAY_IN_MS).toISOString();
-    const dailyCount = await getSubmissionCountForIdentity({
+    const recentRows = await getRecentIdentitySubmissions({
       email: cleanEmail,
       phone: cleanPhone,
-      since: sinceIso,
     });
-    if (dailyCount >= 1) {
+    const nowTs = Date.now();
+    const hasDailySubmission = recentRows.some((row) => {
+      const createdAt = row?.created_at ? new Date(row.created_at).getTime() : 0;
+      return createdAt > 0 && nowTs - createdAt < DAY_IN_MS;
+    });
+    if (hasDailySubmission) {
       return res.status(429).json({ message: "Vec ste poslali prijavu danas. Pokusajte ponovo sutra." });
     }
 
-    const totalCount = await getSubmissionCountForIdentity({
-      email: cleanEmail,
-      phone: cleanPhone,
-    });
-    if (totalCount >= 3) {
+    if (recentRows.length >= 3) {
       return res
         .status(429)
         .json({ message: "Dosegli ste maksimalan broj prijava za ovu nagradnu igru." });
@@ -222,6 +221,10 @@ app.post("/api/submissions", async (req, res) => {
     email: data.email,
     message: "Prijava je uspjesno zaprimljena i trenutno ceka odobrenje admina.",
   });
+});
+
+app.get("/api/health", (_req, res) => {
+  res.status(200).json({ ok: true });
 });
 
 app.post("/api/admin/test-email", requireAdmin, async (req, res) => {

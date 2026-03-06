@@ -1,10 +1,87 @@
 <!doctype html>
 <html lang="hr">
 <head>
+
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Podravka Game</title>
-  <link rel="stylesheet" href="./styles.css" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <!-- Primary SEO -->
+  <title>Juhuuu! Podijeli svoj “Juhuuu trenutak” i osvoji nagrade | Podravka Juhe</title>
+  <meta name="description" content="Podijeli svoj najdraži Juhuuu trenutak uz Podravka juhe i učestvuj u nagradnoj igri. Napiši priču, pošalji prijavu i navijaj da tvoja bude među dobitnicima!"  />
+  <meta name="robots" content="index,follow,max-image-preview:large" />
+  <link rel="canonical" href="https://juhuuu.collab71.com/" />
+
+  <!-- Optional: if you ever have other language versions -->
+  <!-- <link rel="alternate" hreflang="hr" href="https://juhuuu.collab71.com/" /> -->
+
+  <!-- Open Graph (Facebook/WhatsApp/LinkedIn) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="hr_HR" />
+  <meta property="og:site_name" content="Juhuuu! – Podravka Juhe" />
+  <meta property="og:title" content="Juhuuu! Podijeli svoj “Juhuuu trenutak” i osvoji nagrade" />
+  <meta property="og:description" content="Podijeli svoj najdraži Juhuuu trenutak uz Podravka juhe i učestvuj u nagradnoj igri. Napiši priču, pošalji prijavu i navijaj da tvoja bude među dobitnicima!"  />
+  <meta property="og:url" content="https://juhuuu.collab71.com/" />
+  <meta property="og:image" content="https://juhuuu.collab71.com/images/og-juhuuu.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Juhuuu nagradna igra – Podravka Juhe" />
+
+  <!-- Twitter / X -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Juhuuu! Podijeli svoj “Juhuuu trenutak” i osvoji nagrade" />
+  <meta name="twitter:description" content="Podijeli svoj najdraži Juhuuu trenutak uz Podravka juhe i učestvuj u nagradnoj igri."  />
+  <meta name="twitter:image" content="https://juhuuu.collab71.com/images/og-juhuuu.jpg" />
+
+  <!-- Brand / UI -->
+  <meta name="theme-color" content="#B8001C" />
+  <meta name="color-scheme" content="light" />
+
+  <!-- Favicons (prilagodi putanje ako su drugačije) -->
+  <link rel="shortcut icon" href="images/favicon.ico">
+	<link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png">
+	<link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32x32.png">
+	<link rel="icon" type="image/png" sizes="16x16" href="images/favicon-16x16.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,200..900;1,200..900&display=swap" rel="stylesheet">
+
+  <!-- Styles / Scripts -->
+  <link rel="stylesheet" href="styles.css" />
+
+  <!-- Structured data (safe, “neutral” schema for campaign landing) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "name": "Podravka",
+        "url": "https://www.podravka.com/",
+        "logo": "images/0-podravka-logo.svg"
+      },
+      {
+        "@type": "WebSite",
+        "name": "Juhuuu! – Podravka Juhe",
+        "url": "https://juhuuu.collab71.com/"
+      },
+      {
+        "@type": "WebPage",
+        "name": "Juhuuu! Podijeli svoj “Juhuuu trenutak” i osvoji nagrade",
+        "url": "https://juhuuu.collab71.com/",
+        "inLanguage": "hr",
+        "description": "Podijeli svoj najdraži Juhuuu trenutak uz Podravka juhe i učestvuj u nagradnoj igri.",
+        "primaryImageOfPage": {
+          "@type": "ImageObject",
+          "url": "https://juhuuu.collab71.com/images/og-juhuuu.jpg",
+          "width": 1200,
+          "height": 630
+        }
+      }
+    ]
+  }
+  </script>
+
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 <body class="is-loading">
@@ -30,7 +107,7 @@
       />
       <img
         class="hero__heart"
-        src="./images/1-hero-srce.png"
+        src="./images/1-hero-srce2.png"
         alt=""
         aria-hidden="true"
       />
@@ -46,11 +123,11 @@
         src="./images/3-nagrade.png"
         alt="Nagrade"
       />
-      <img
+      <a href="pages/pravila-nagradne-igre.html"><img
         class="awards-section__saznaj"
         src="./images/4-saznaj-vise.png"
         alt="Saznaj vise pravila nagradne igre"
-      />
+      /></a>
     </section>
     <section class="share-section" aria-label="Podijeli svoj Juhuuu trenutak">
       <img
@@ -61,20 +138,17 @@
       <div class="share-section__content">
         <img
           class="share-section__title"
-          src="./images/6-imas-svoj-juhuuu-trenutak.svg"
+          src="./images/6-imas-svoj-juhuuu-trenutak.png"
           alt="Imas svoj Juhuuu trenutak uz Podravka juhu"
         />
         <p>
-          To moze biti mali predah tokom dana, porodicno okupljanje ili onaj
-          poseban osjecaj topline koji donosi omiljena juha.
+          To može biti mali predah tokom dana, porodično okupljanje ili onaj poseban osjećaj topline koji donosi omiljena juha.
         </p>
         <p>
-          Opisi svoj juhuuu trenutak uz Podravka juhu, ispuni prijavnu formu i
-          posalji prijavu.
+          Opiši svoj juhuuu trenutak uz Podravka juhu, ispuni prijavnu formu i pošalji prijavu.
         </p>
         <p>
-          Nakon toga, automatski sudjelujes u nagradnoj igri i dobijas priliku
-          za osvajanje vrijednih nagrada.
+          Nakon toga, automatski sudjeluješ u nagradnoj igri i dobijaš priliku za osvajanje vrijednih nagrada.
         </p>
       </div>
     </section>
@@ -114,7 +188,7 @@
           <img src="./images/13-button-close.svg" alt="" aria-hidden="true" />
         </button>
         <img class="popup13__title" src="./images/13-popup-title.svg" alt="Podijeli svoj juhuuu trenutak" />
-        <textarea class="popup13__textarea" placeholder="Type a message..." required></textarea>
+        <textarea class="popup13__textarea" placeholder="Opiši svoj juhuuu trenutak..." required></textarea>
         <button class="popup13__action popup13__action--next" type="button" data-popup13-next>
           <img src="./images/13-button-nastavi.svg" alt="Nastavi" />
         </button>
@@ -132,18 +206,19 @@
           <label>IME I PREZIME<input type="text" name="fullName" required /></label>
           <label>ADRESA<input type="text" name="address" required /></label>
           <div class="popup13__row">
-            <label>GRAD<input type="text" name="city" required /></label>
-            <label>POSTANSKI BROJ<input type="text" name="postalCode" required /></label>
+            <label>GRAD<input type="text" name="city" required style="max-width: 160px;" /></label>
+            <label>POSTANSKI BROJ<input type="text" name="postalCode" required style="max-width: 160px;" /></label>
           </div>
           <label>BROJ TELEFONA<input type="tel" name="phone" required /></label>
           <label>E-MAIL<input type="email" name="email" required /></label>
           <label class="popup13__check">
             <input type="checkbox" name="rulesAccepted" required />
-            <span>PRIHVACAM <u>PRAVILA O NAGRADNOJ IGRI.</u></span>
+            <span>PRIHVAĆAM <u><a href="pages/pravila-nagradne-igre.html" target="_blank" style="color: inherit;">PRAVILA O NAGRADNOJ IGRI.</a></u></span>
           </label>
           <button class="popup13__action popup13__action--send" type="button" data-popup13-send>
             <img src="./images/13-button-posalji.svg" alt="Posalji prijavu" />
           </button>
+          <p class="popup13__submit-status" data-popup13-submit-status aria-live="polite"></p>
         </form>
       </article>
 
@@ -159,10 +234,30 @@
           <h3>Hvala na prijavi!</h3>
           <p>Vas unos sada ide na odobrenje administrativnog tima.</p>
           <p>Kada prijava bude odobrena, dobit cete e-mail obavijest.</p>
-          <h4 class="popup13__ai-title">AI ODGOVOR</h4>
+          <!--<h4 class="popup13__ai-title">AI ODGOVOR</h4>-->
           <p class="popup13__ai-text" data-popup13-ai-text></p>
           <button class="popup13__action popup13__action--ai-share" type="button" data-popup13-share-ai>
             Podijeli AI rezultat
+          </button>
+        </div>
+      </article>
+
+      <article class="popup13__dialog popup13__dialog--limit" data-popup13-step="5" hidden>
+        <picture>
+          <source media="(max-width: 700px)" srcset="./images/13-popup-BG-MOBILE.png" />
+          <img class="popup13__sheet" src="./images/13-popup-BG-desktop.png" alt="" aria-hidden="true" />
+        </picture>
+        <button class="popup13__close" type="button" data-popup13-close aria-label="Zatvori popup">
+          <img src="./images/13-button-close.svg" alt="" aria-hidden="true" />
+        </button>
+        <div class="popup13__limit">
+          <h3>Dostigli ste limit prijava</h3>
+          <p data-popup13-limit-text>
+            Vec ste poslali maksimalan broj prijava ili ste vec slali danas.
+            Pokusajte ponovo sutra.
+          </p>
+          <button class="popup13__action popup13__action--ai-share" type="button" data-popup13-close>
+            U redu
           </button>
         </div>
       </article>
@@ -236,7 +331,7 @@
           <div class="site-footer__brand">
             <img
               class="site-footer__logo"
-              src="./images/podravga logo.jpg"
+              src="./images/logo-podravka-white.svg"
               alt="Podravka grupa"
             />
             <p class="site-footer__legal">
@@ -249,31 +344,30 @@
 
           <div class="site-footer__links-wrap">
             <ul class="site-footer__links">
-              <li><a href="./pages/o-podravki.html">O Podravki</a></li>
-              <li><a href="./pages/pravila-i-uvjeti-koristenja.html">Pravila i uvjeti koristenja</a></li>
-              <li><a href="./pages/pravila-privatnosti.html">Pravila privatnosti</a></li>
-              <li><a href="./pages/pravila-o-koristenju-kolacica.html">Pravila o koristenju kolacica</a></li>
+              <li><a href="./pages/pravila-nagradne-igre.html" target="_blank">Pravila nagradne igre</a></li>
+              <li><a href="./pages/uvjeti-koristenja.html">Uvjeti korištenja</a></li>
+              <li><a href="./pages/zastita-privatnosti.html">Zaštita privatnosti</a></li>
+
             </ul>
             <ul class="site-footer__links">
-              <li><a href="./pages/postavke-kolacica.html">Postavke kolacica</a></li>
-              <li><a href="./pages/kontaktirajte-nas.html">Kontaktirajte nas</a></li>
-              <li><a href="./pages/impressum.html">Impressum</a></li>
+              <li><a href="https://podravkagrupa.com/hr/o-nama/" target="_blank">O Podravki</a></li>
+              <li><a href="https://podravkagrupa.com/hr/trziste/bosna-i-hercegovina/" target="_blank">Kontaktirajte nas</a></li>
             </ul>
 
             <div class="site-footer__social" aria-label="Drustvene mreze">
-              <a href="#" aria-label="Instagram">
+              <a href="https://www.instagram.com/podravka.bih/"  target="_blank" aria-label="Instagram">
                 <svg class="site-footer__icon site-footer__icon--ig" viewBox="0 0 24 24" aria-hidden="true">
                   <rect class="ig-outline" x="3" y="3" width="18" height="18" rx="5" ry="5"></rect>
                   <circle class="ig-outline" cx="12" cy="12" r="4"></circle>
                   <circle class="ig-dot" cx="17.5" cy="6.5" r="1.2"></circle>
                 </svg>
               </a>
-              <a href="#" aria-label="Facebook">
+              <a href="https://www.facebook.com/PodravkaBiH/" target="_blank"  aria-label="Facebook">
                 <svg class="site-footer__icon site-footer__icon--fb" viewBox="0 0 24 24" aria-hidden="true">
                   <path d="M14 8h3V4h-3c-3 0-5 2-5 5v3H6v4h3v4h4v-4h3l1-4h-4V9c0-.7.3-1 1-1z"></path>
                 </svg>
               </a>
-              <a href="#" aria-label="YouTube">
+              <a href="https://www.youtube.com/@podravkabih7234" target="_blank" aria-label="YouTube">
                 <svg class="site-footer__icon site-footer__icon--yt" viewBox="0 0 24 24" aria-hidden="true">
                   <path class="yt-bg" d="M23 12s0-3-0.4-4.4c-0.2-0.8-0.8-1.5-1.6-1.7C19.6 5.5 12 5.5 12 5.5s-7.6 0-9 0.4C2.2 6.1 1.6 6.8 1.4 7.6 1 9 1 12 1 12s0 3 0.4 4.4c0.2 0.8 0.8 1.5 1.6 1.7 1.4 0.4 9 0.4 9 0.4s7.6 0 9-0.4c0.8-0.2 1.4-0.9 1.6-1.7C23 15 23 12 23 12z"></path>
                   <path class="yt-play" d="M10 15.5v-7l6 3.5-6 3.5z"></path>

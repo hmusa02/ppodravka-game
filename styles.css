@@ -9,7 +9,7 @@ body {
 }
 
 body {
-  background-color: #b8001c;
+      background: radial-gradient(72.12% 40.56% at 49.94% 49.99%, #e40521 0, #df0621 16.33%, #d1091f 40.36%, #bb0d1b 69.12%, #a90f16 100%);
 }
 
 body.is-loading {
@@ -94,7 +94,7 @@ body.is-loading {
 .hero__heart {
   position: absolute;
   top: auto;
-  bottom: clamp(-220px, -13vw, -80px);
+  bottom: clamp(0px, -13vw, -80px);
   right: clamp(-136px, -8vw, -64px);
   width: clamp(368px, 50vw, 640px);
   height: auto;
@@ -154,6 +154,7 @@ body.is-loading {
 }
 
 .awards-section__kako {
+  padding-top: 80px;
   grid-column: 1;
   grid-row: 1;
   width: clamp(180px, 23vw, 320px);
@@ -175,7 +176,7 @@ body.is-loading {
 .awards-section__saznaj {
   grid-column: 1;
   grid-row: 2;
-  width: clamp(210px, 26vw, 360px);
+  width: clamp(210px, 26vw, 320px);
   height: auto;
   align-self: start;
   justify-self: start;
@@ -195,7 +196,7 @@ body.is-loading {
 }
 
 .share-section__left {
-  width: min(100%, 380px);
+  width: min(100%, 320px);
   height: auto;
   justify-self: start;
 }
@@ -205,21 +206,21 @@ body.is-loading {
   justify-self: start;
   color: #fff;
   text-align: center;
-  font-family: "Arial Narrow", "Roboto Condensed", "Helvetica Neue", Arial, sans-serif;
+  font-family: "Source Sans 3", sans-serif;
 }
 
 .share-section__title {
-  width: min(100%, 680px);
+  width: min(100%, 320px);
   height: auto;
   margin: 0 auto 20px;
   display: block;
 }
 
 .share-section__content p {
-  margin: 0 0 18px;
-  font-size: clamp(18px, 1.7vw, 32px);
-  line-height: 1.22;
-  font-weight: 700;
+    margin: 0 0 18px;
+    font-size: clamp(18px, 1.7vw, 20px);
+    line-height: 1.22;
+    font-weight: 600;
 }
 
 .share-section__content p:last-child {
@@ -236,7 +237,7 @@ body.is-loading {
 }
 
 .cta-section__image {
-  width: min(100%, 560px);
+  width: min(100%, 460px);
   height: auto;
   display: block;
 }
@@ -316,7 +317,7 @@ body.is-loading {
   resize: none;
   background: #cfd2d5;
   color: #3f3f3f;
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: "Source Sans 3", sans-serif;
   font-size: clamp(14px, 1vw, 18px);
   padding: 14px 16px;
 }
@@ -356,7 +357,7 @@ body.is-loading {
 
 .popup13__form label {
   color: #b1061f;
-  font-family: "Arial Narrow", "Roboto Condensed", "Helvetica Neue", Arial, sans-serif;
+  font-family: "Source Sans 3", sans-serif;
   font-size: clamp(15px, 1.05vw, 20px);
   font-weight: 800;
   line-height: 1.12;
@@ -413,7 +414,23 @@ body.is-loading {
 .popup13__action--send {
   position: static;
   width: 62%;
-  margin-top: 54px;
+  margin-top: 14px;
+}
+
+.popup13__action--send.is-loading {
+  opacity: 0.7;
+  cursor: wait;
+}
+
+.popup13__submit-status {
+  margin: 0;
+  min-height: 20px;
+  color: #8b0017;
+  text-align: center;
+  font-family: "Source Sans 3", sans-serif;
+  font-size: clamp(12px, 0.9vw, 14px);
+  line-height: 1.25;
+  font-weight: 700;
 }
 
 .popup13__dialog--step3 {
@@ -441,7 +458,7 @@ body.is-loading {
 .popup13__step-note h3 {
   margin: 0;
   color: #b1061f;
-  font-family: "Arial Narrow", "Roboto Condensed", "Helvetica Neue", Arial, sans-serif;
+  font-family: "Source Sans 3", sans-serif;
   font-size: clamp(24px, 1.7vw, 34px);
   font-weight: 900;
   line-height: 1;
@@ -451,7 +468,7 @@ body.is-loading {
 .popup13__step-note p {
   margin: 0;
   color: #272727;
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: "Source Sans 3", sans-serif;
   font-size: clamp(14px, 1vw, 18px);
   line-height: 1.35;
   font-weight: 700;
@@ -465,7 +482,7 @@ body.is-loading {
   border-radius: 14px;
   background: #b1061f;
   color: #fff;
-  font-family: "Arial Narrow", "Roboto Condensed", "Helvetica Neue", Arial, sans-serif;
+  font-family: "Source Sans 3", sans-serif;
   font-size: clamp(19px, 1.2vw, 24px);
   font-weight: 900;
   text-transform: uppercase;
@@ -486,6 +503,41 @@ body.is-loading {
   justify-self: center;
 }
 
+.popup13__dialog--limit {
+  width: min(40vw, 620px);
+  min-width: 500px;
+  aspect-ratio: 1227 / 1357;
+}
+
+.popup13__limit {
+  position: absolute;
+  top: 22%;
+  left: 24%;
+  width: 54%;
+  display: grid;
+  gap: 14px;
+  text-align: center;
+}
+
+.popup13__limit h3 {
+  margin: 0;
+  color: #b1061f;
+  font-family: "Source Sans 3", sans-serif;
+  font-size: clamp(24px, 1.8vw, 34px);
+  font-weight: 900;
+  line-height: 1.05;
+  text-transform: uppercase;
+}
+
+.popup13__limit p {
+  margin: 0;
+  color: #272727;
+  font-family: "Source Sans 3", sans-serif;
+  font-size: clamp(15px, 1.05vw, 18px);
+  font-weight: 700;
+  line-height: 1.35;
+}
+
 .popup13__ai {
   position: absolute;
   top: 14%;
@@ -498,7 +550,7 @@ body.is-loading {
 .popup13__ai-title {
   margin: 0;
   color: #b1061f;
-  font-family: "Arial Narrow", "Roboto Condensed", "Helvetica Neue", Arial, sans-serif;
+  font-family: "Source Sans 3", sans-serif;
   font-size: clamp(22px, 1.5vw, 30px);
   line-height: 1;
   font-weight: 900;
@@ -512,7 +564,7 @@ body.is-loading {
   background: #cfd2d5;
   color: #171717;
   padding: 14px 16px;
-  font-family: "Arial Narrow", "Roboto Condensed", "Helvetica Neue", Arial, sans-serif;
+  font-family: "Source Sans 3", sans-serif;
   font-size: clamp(18px, 1.12vw, 22px);
   line-height: 1.25;
   font-weight: 700;
@@ -521,7 +573,7 @@ body.is-loading {
 .popup13__ai-note {
   margin: 0;
   color: #2a2a2a;
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: "Source Sans 3", sans-serif;
   font-size: clamp(13px, 0.95vw, 16px);
   line-height: 1.35;
   font-weight: 700;
@@ -535,7 +587,7 @@ body.is-loading {
   border-radius: 14px;
   background: #b1061f;
   color: #fff;
-  font-family: "Arial Narrow", "Roboto Condensed", "Helvetica Neue", Arial, sans-serif;
+  font-family: "Source Sans 3", sans-serif;
   font-size: clamp(20px, 1.2vw, 24px);
   font-weight: 900;
   text-transform: uppercase;
@@ -575,7 +627,7 @@ body.is-loading {
 .story-card__placeholder {
   margin: 0;
   color: #171717;
-  font-family: "Arial Narrow", "Roboto Condensed", "Helvetica Neue", Arial, sans-serif;
+  font-family: "Source Sans 3", sans-serif;
   font-size: clamp(14px, 0.95vw, 16px);
   line-height: 1.2;
   font-weight: 700;
@@ -585,7 +637,7 @@ body.is-loading {
 .story-card__text {
   margin: clamp(34px, 3.4vw, 54px) 0 0;
   color: #171717;
-  font-family: "Arial Narrow", "Roboto Condensed", "Helvetica Neue", Arial, sans-serif;
+  font-family: "Source Sans 3", sans-serif;
   font-size: clamp(18px, 1.2vw, 24px);
   line-height: 1.25;
   font-weight: 800;
@@ -602,7 +654,7 @@ body.is-loading {
 .story-card__handle {
   margin: 0;
   color: #111;
-  font-family: "Arial Narrow", "Roboto Condensed", "Helvetica Neue", Arial, sans-serif;
+  font-family: "Source Sans 3", sans-serif;
   font-size: clamp(20px, 1.15vw, 24px);
   font-weight: 900;
   line-height: 1;
@@ -612,7 +664,7 @@ body.is-loading {
 .story-card__date {
   margin: 8px 0 0;
   color: #333;
-  font-family: "Arial Narrow", "Roboto Condensed", "Helvetica Neue", Arial, sans-serif;
+  font-family: "Source Sans 3", sans-serif;
   font-size: clamp(13px, 0.85vw, 15px);
   line-height: 1;
   font-weight: 700;
@@ -641,7 +693,7 @@ body.is-loading {
 }
 
 .story-card__count {
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: "Source Sans 3", sans-serif;
   font-size: clamp(18px, 1.05vw, 20px);
 }
 
@@ -651,7 +703,7 @@ body.is-loading {
   color: #1a1a1a;
   border-radius: 14px;
   padding: 4px 12px;
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: "Source Sans 3", sans-serif;
   font-size: clamp(18px, 1vw, 20px);
   line-height: 1.1;
   cursor: pointer;
@@ -781,17 +833,17 @@ body.is-loading {
 .site-footer {
   width: min(100%, 1320px);
   margin: 0 auto;
-  margin-top: 8px;
+  margin-top: 129px;
   padding: 0 clamp(8px, 1vw, 14px) clamp(40px, 4vw, 58px);
 }
 
 .site-footer__box {
-  position: relative;
-  width: min(100%, 1180px);
-  margin: 0 auto;
-  border-radius: 38px;
-  background: linear-gradient(180deg, #b1061f 0%, #a9031a 100%);
-  overflow: hidden;
+    position: relative;
+    width: min(100%, 1180px);
+    margin: 0 auto;
+    border-radius: 38px;
+    background: rgba(0, 0, 0, .16);
+    overflow: hidden;
 }
 
 .site-footer__main {
@@ -818,7 +870,7 @@ body.is-loading {
 .site-footer__legal {
   margin: 18px 0 0;
   color: #f4d8d9;
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: "Source Sans 3", sans-serif;
   font-size: 12px;
   line-height: 1.33;
 }
@@ -850,8 +902,8 @@ body.is-loading {
 .site-footer__links a {
   color: #fff;
   text-decoration: none;
-  font-family: Arial, Helvetica, sans-serif;
-  font-size: clamp(15px, 1.1vw, 20px);
+  font-family: "Source Sans 3", sans-serif;
+  font-size: clamp(15px, 1.1vw, 14px);
   line-height: 1.28;
   font-weight: 600;
 }
@@ -865,8 +917,7 @@ body.is-loading {
 }
 
 .site-footer__social a {
-  width: 34px;
-  height: 34px;
+  width: 20px;
   color: #fff;
   display: inline-flex;
   align-items: center;
@@ -904,12 +955,12 @@ body.is-loading {
 }
 
 .site-footer__juhuuu {
-  position: absolute;
-  right: -4px;
-  bottom: -16px;
-  width: min(27vw, 290px);
-  height: auto;
-  z-index: 1;
+    position: absolute;
+    right: -4px;
+    top: -10px;
+    width: min(27vw, 290px);
+    height: auto;
+    z-index: 1;
 }
 
 @media (max-width: 700px) {
@@ -982,10 +1033,21 @@ body.is-loading {
 
   .popup13__action--send {
     width: 70%;
-    margin-top: 36px;
+    margin-top: 10px;
+  }
+
+  .popup13__submit-status {
+    min-height: 18px;
+    font-size: clamp(12px, 3.2vw, 14px);
   }
 
   .popup13__dialog--step3 {
+    width: min(92vw, 520px);
+    min-width: 0;
+    aspect-ratio: 1427 / 3200;
+  }
+
+  .popup13__dialog--limit {
     width: min(92vw, 520px);
     min-width: 0;
     aspect-ratio: 1427 / 3200;
@@ -1013,10 +1075,26 @@ body.is-loading {
   }
 
   .popup13__dialog--step3 .popup13__close,
-  .popup13__dialog--step3note .popup13__close {
+  .popup13__dialog--step3note .popup13__close,
+  .popup13__dialog--limit .popup13__close {
     top: 12.2%;
     right: 4%;
     width: min(14%, 64px);
+  }
+
+  .popup13__limit {
+    top: 22%;
+    left: 15%;
+    width: 70%;
+    gap: 10px;
+  }
+
+  .popup13__limit h3 {
+    font-size: clamp(22px, 5vw, 30px);
+  }
+
+  .popup13__limit p {
+    font-size: clamp(14px, 3.6vw, 17px);
   }
 
   .popup13__step-note .popup13__ai-text {
@@ -1076,7 +1154,7 @@ body.is-loading {
 
   .hero__heart {
     top: auto;
-    bottom: -130px;
+    bottom: 0px;
     right: -64px;
     width: 232px;
   }
